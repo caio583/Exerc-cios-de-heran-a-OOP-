@@ -1,0 +1,259 @@
+class Animal:
+    def __init__(self, name, sound):
+        self.name = name
+        self.sound = sound
+
+    def fazer_som(self):
+        print(self.sound)
+
+class Cachorro(Animal):
+    def fazer_som(self):
+        print("Bark")
+
+class Gato(Animal):
+    def fazer_som(self):
+        print("Meow")
+
+# Teste
+dog = Cachorro("Rex", "Bark")
+cat = Gato("Mimi", "Meow")
+dog.fazer_som()
+cat.fazer_som() 
+
+
+
+class Funcionario:
+    def __init__(self, nome, salario):
+        self.nome = nome
+        self.salario = salario
+
+class Gerente(Funcionario):
+    def calcular_bonus(self):
+        return self.salario * 0.2
+
+class Desenvolvedor(Funcionario):
+    def calcular_bonus(self):
+        return self.salario * 0.1
+
+# Teste
+g = Gerente("Carlos", 5000)
+d = Desenvolvedor("Ana", 4000)
+print(g.calcular_bonus())
+print(d.calcular_bonus()) 
+
+
+class Veiculo:
+    def __init__(self, make, model):
+        self.make = make
+        self.model = model
+
+class Carro(Veiculo):
+    def __init__(self, make, model, portas):
+        super().__init__(make, model)
+        self.portas = portas
+
+    def exibir_detalhes(self):
+        print(f"Carro: {self.make} {self.model}, Portas: {self.portas}")
+
+class Motocicleta(Veiculo):
+    def __init__(self, make, model, deslocamento):
+        super().__init__(make, model)
+        self.deslocamento = deslocamento
+
+    def exibir_detalhes(self):
+        print(f"Motocicleta: {self.make} {self.model}, Deslocamento: {self.deslocamento}cc")
+
+# Teste
+car = Carro("Toyota", "Corolla", 4)
+moto = Motocicleta("Honda", "CB500", 500)
+car.exibir_detalhes()
+moto.exibir_detalhes() 
+
+
+class Produto:
+    def __init__(self, name, price, em_estoque):
+        self.name = name
+        self.price = price
+        self.__em_estoque = em_estoque
+
+    def verificar_estoque(self):
+        return self.__em_estoque
+
+    def vender(self):
+        if self.__em_estoque > 0:
+            self.__em_estoque -= 1
+
+    def aplicar_desconto(self, percentual):
+        self.price *= (1 - percentual)
+
+class Eletronico(Produto):
+    def __init__(self, name, price, em_estoque, voltagem):
+        super().__init__(name, price, em_estoque)
+        self.voltagem = voltagem
+
+class Comida(Produto):
+    def __init__(self, name, price, em_estoque, validade):
+        super().__init__(name, price, em_estoque)
+        self.validade = validade
+
+# Teste
+tv = Eletronico("TV", 1500.0, 10, "220V")
+maça = Comida("Maçã", 2.5, 50, "2025-09-01")
+tv.vender()
+maça.aplicar_desconto(0.2)
+print(tv.verificar_estoque())
+print(maça.price) 
+
+
+class Transporte:
+    def __init__(self, tipo, velocidade):
+        self.tipo = tipo
+        self.velocidade = velocidade
+
+class Bicicleta(Transporte):
+    def __init__(self, tipo, velocidade, gear_count):
+        super().__init__(tipo, velocidade)
+        self.gear_count = gear_count
+
+    def display_info(self):
+        print(f"Bicicleta: {self.tipo}, Velocidade: {self.velocidade}km/h, Marchas: {self.gear_count}")
+
+class Carro(Transporte):
+    def __init__(self, tipo, velocidade, fuel_type):
+        super().__init__(tipo, velocidade)
+        self.fuel_type = fuel_type
+
+    def display_info(self):
+        print(f"Carro: {self.tipo}, Velocidade: {self.velocidade}km/h, Combustível: {self.fuel_type}")
+
+# Teste
+bike = Bicicleta("Mountain", 25, 21)
+car = Carro("Sedan", 180, "Gasolina")
+bike.display_info()
+car.display_info() 
+
+
+class Pessoa:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+class Professor(Pessoa):
+    def __init__(self, name, age, assunto):
+        super().__init__(name, age)
+        self.assunto = assunto
+
+    def teach(self):
+        print(f"{self.name} está ensinando {self.assunto}")
+
+class Aluno(Pessoa):
+    def __init__(self, name, age, nota):
+        super().__init__(name, age)
+        self.nota = nota
+
+    def study(self):
+        print(f"{self.name} está estudando com nota {self.nota}")
+
+# Teste
+prof = Professor("João", 40, "Matemática")
+aluno = Aluno("Lucas", 16, 9)
+prof.teach()
+aluno.study() 
+
+
+class Roupas:
+    def __init__(self, size, color):
+        self.size = size
+        self.color = color
+
+class Camisa(Roupas):
+    def __init__(self, size, color, sleeve_length):
+        super().__init__(size, color)
+        self.sleeve_length = sleeve_length
+
+    def display_details(self):
+        print(f"Camisa: Tamanho {self.size}, Cor {self.color}, Manga {self.sleeve_length}")
+
+class Calça(Roupas):
+    def __init__(self, size, color, waist_size):
+        super().__init__(size, color)
+        self.waist_size = waist_size
+
+    def display_details(self):
+        print(f"Calça: Tamanho {self.size}, Cor {self.color}, Cintura {self.waist_size}")
+
+# Teste
+shirt = Camisa("M", "Azul", "Longa")
+pants = Calça("G", "Preta", 42)
+shirt.display_details()
+pants.display_details()
+
+
+class Conta:
+    def __init__(self, holder, balance):
+        self.__holder = holder
+        self.__balance = balance
+
+    def deposit(self, amount):
+        self.__balance += amount
+
+    def withdraw(self, amount):
+        if amount <= self.__balance:
+            self.__balance -= amount
+        else:
+            print("Saldo insuficiente.")
+
+    def ver_saldo(self):
+        return self.__balance
+
+# Teste
+conta = Conta("Maria", 1000.0)
+conta.deposit(500)
+conta.withdraw(300)
+print(conta.ver_saldo())
+
+
+class Produto:
+    def __init__(self, quantidade, preco):
+        self.__quantidade = quantidade
+        self.__preco = preco
+
+    def alterar_quantidade(self, nova_qtd):
+        if nova_qtd >= 0:
+            self.__quantidade = nova_qtd
+
+    def alterar_preco(self, novo_preco):
+        if novo_preco >= 0:
+            self.__preco = novo_preco
+
+    def consultar_quantidade(self):
+        return self.__quantidade
+
+    def consultar_preco(self):
+        return self.__preco
+
+# Teste
+p = Produto(10, 99.90)
+p.alterar_quantidade(15)
+p.alterar_preco(89.90)
+print(p.consultar_quantidade())
+print(p.consultar_preco()) 
+
+
+class Usuario:
+    def __init__(self, name, password):
+        self.__name = name
+        self.__password = password
+
+    def authenticate(self, input_password):
+        return self.__password == input_password
+
+    def change_password(self, new_password):
+        if len(new_password) >= 6:
+            self.__password = new_password
+
+# Teste
+user = Usuario("admin", "123456")
+print(user.authenticate("123456"))
+user.change_password("abcdef")
+print(user.authenticate("abcdef"))
